@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório Virtual de Eletroquímica Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Laboratório Virtual: Eletroquímica Pro</h1>
+        <p>Simulador completo com controle térmico, inversão de polos e deformação real dos eletrodos.</p>
+    </header>
+
+    <div id="status-acessivel" class="sr-only" aria-live="polite">O simulador está pronto.</div>
+
+    <!-- PAINEL DE CONTROLE EXPERIMENTAL -->
+    <section class="setup-container">
+        <div class="control-group">
+            <label for="select-modo" style="font-weight: bold;">Modo:</label>
+            <select id="select-modo" onchange="mudarModo()">
+                <option value="pilha">🔋 Modo Pilha (Espontâneo)</option>
+                <option value="eletrolise">🔌 Modo Eletrólise (Recarga)</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label for="range-temp" style="font-weight: bold;">Temperatura: <span id="val-temp">25</span>°C</label>
+            <input type="range" id="range-temp" min="0" max="100" value="25" oninput="atualizarTemperatura(this.value)">
+        </div>
+
+        <div class="btn-group-setup">
+            <button id="btn-ponte" class="btn-mini" onclick="alternarPonteSalina()">Remover Ponte Salina</button>
+            <button id="btn-fios" class="btn-mini" onclick="alternarInversaoFios()">Inverter Fios</button>
+        </div>
+    </section>
+
+    <main class="container">
+        
+        <!-- PAINEL MACROSCÓPICO -->
+        <section class="panel" aria-labelledby="title-macro">
+            <h2 id="title-macro">Visão Macroscópica (Laboratório)</h2>
+            <div class="macro-view" aria-hidden="true">
+                <div class="voltmeter" id="voltimetro">0.00 V</div>
+                <div class="wire-bridge" id="fio-condutor"></div>
+                <div class="bridge" id="ponte-salina"></div>
+                
+                <!-- Lado Esquerdo (Zinco) -->
+                <div class="beaker" id="beaker-esq">
+                    <div class="electrode" id="placa-esq">Zn</div>
+                    <div class="sign-indicator" id="sinal-esq">(−)</div>
+                </div>
+                
+                <!-- Lado Direito (Cobre) -->
+                <div class="beaker" id="beaker-dir">
+                    <div class="electrode" id="placa-dir">Cu</div>
+                    <div class="sign-indicator" id="sinal-dir">(+)</div>
+                </div>
+            </div>
+            <div class="info-text" id="desc-macro">O laboratório está desligado.</div>
+            
+            <!-- MONITOR DE MASSA -->
+            <div class="chart-container">
+                <h3>Monitor de Massa Teórica</h3>
+                <div class="bar-graphs">
+                    <div class="bar-wrapper">
+                        <span id="label-massa-esq">Massa Zinco:</span>
+                        <div class="bar-bg"><div id="bar-esq" class="bar" style="width: 50%;">100g</div></div>
+                    </div>
+                    <div class="bar-wrapper">
+                        <span id="label-massa-dir">Massa Cobre:</span>
+                        <div class="bar-bg"><div id="bar-dir" class="bar" style="width: 50%;">100g</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAINEL MICROSCÓPICO -->
+        <section class="panel" aria-labelledby="title-micro">
+            <h2 id="title-micro">Visão Microscópica (Átomos e Íons)</h2>
+            <div class="micro-container" aria-hidden="true">
+                <div>
+                    <p id="label-micro-esq" style="text-align:center; font-weight:bold;">Ânodo: Zn</p>
+                    <div class="micro-lens" id="lens-esq"></div>
+                </div>
+                <div>
+                    <p id="label-micro-dir" style="text-align:center; font-weight:bold;">Cátodo: Cu</p>
+                    <div class="micro-lens" id="lens-dir"></div>
+                </div>
+            </div>
+            <div class="info-text" id="desc-micro">Partículas em repouso térmico.</div>
+        </section>
+
+    </main>
+
+    <div class="controls">
+        <button id="btn-start" onclick="ligarSistema()">Ligar Experimento</button>
+        <button id="btn-stop" onclick="desligarSistema()">Desligar Experimento</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
